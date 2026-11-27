@@ -6,8 +6,52 @@ export default function Navbar({ cartCount, onOpenCart }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <a href="#" className="flex items-center gap-2.5 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1B4332] text-[#FAF6F0] shadow-sm transition-transform group-hover:scale-105">
-            <span className="font-display text-lg font-bold tracking-tight">T</span>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2D6C3] bg-[#FAF6F0] shadow-sm transition-transform group-hover:scale-105">
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-8 w-8"
+              aria-hidden="true"
+            >
+              {/* Warm Sun / Heritage Halo */}
+              <circle cx="20" cy="14" r="9" fill="#C85A32" fillOpacity="0.14" />
+
+              {/* Siluet Tugu Muda Semarang */}
+              <path
+                d="M20 4.5L21.8 11.5L22.4 20.5H17.6L18.2 11.5L20 4.5Z"
+                fill="#1B4332"
+              />
+              {/* Tugu Muda Base & Pedestal */}
+              <rect x="16.2" y="20.5" width="7.6" height="2.2" rx="0.6" fill="#1B4332" />
+              {/* Flame/Peak Highlight */}
+              <circle cx="20" cy="4.8" r="1.2" fill="#C85A32" />
+
+              {/* Pegangan Keranjang Oleh-Oleh */}
+              <path
+                d="M12.5 22.5C12.5 18.2 15.8 15 20 15C24.2 15 27.5 18.2 27.5 22.5"
+                stroke="#C85A32"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+
+              {/* Badan Keranjang Oleh-Oleh */}
+              <path
+                d="M9.5 22.5H30.5L28.2 32.8C27.9 34 26.8 34.8 25.6 34.8H14.4C13.2 34.8 12.1 34 11.8 32.8L9.5 22.5Z"
+                fill="#C85A32"
+              />
+              {/* Bibir Keranjang */}
+              <rect x="8.2" y="21.5" width="23.6" height="2.6" rx="1.3" fill="#1B4332" />
+
+              {/* Aksen Anyaman Keranjang */}
+              <path
+                d="M14.5 26.8H25.5M15.5 30.5H24.5"
+                stroke="#FAF6F0"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeOpacity="0.85"
+              />
+            </svg>
           </div>
           <div>
             <div className="flex items-center gap-1.5">
