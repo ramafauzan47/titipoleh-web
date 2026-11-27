@@ -50,9 +50,9 @@ export default function Hero() {
           />
         ))}
 
-        {/* Warm Cream Transparent Gradient Overlays for High Text Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F0]/95 via-[#FAF6F0]/88 to-[#FAF6F0]/70" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/60 via-transparent to-[#FAF6F0]/90" />
+        {/* Warm Cream Transparent Gradient Overlays (~60-70% opacity) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F0]/70 via-[#FAF6F0]/60 to-[#FAF6F0]/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/35 via-transparent to-[#FAF6F0]/60" />
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
@@ -63,11 +63,11 @@ export default function Hero() {
             Harga Asli Produsen • 1 Ongkir Rp 12.000
           </div>
 
-          <h1 className="font-display text-3xl leading-[1.15] font-bold tracking-tight text-[#1B4332] sm:text-4xl lg:text-5xl">
+          <h1 className="font-display text-3xl leading-[1.15] font-bold tracking-tight text-[#1B4332] drop-shadow-[0_2px_10px_rgba(250,246,240,0.95)] sm:text-4xl lg:text-5xl">
             Oleh-Oleh Khas Semarang Tanpa Macet &amp; Antre
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#2F3A33] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed font-medium text-[#1F2421] drop-shadow-[0_1px_8px_rgba(250,246,240,0.95)] sm:text-lg">
             Pesan lumpia, wingko, dan tahu bakso dari berbagai UMKM lokal dalam satu
             keranjang. Diantar langsung ke lobi hotel atau titik temu Stasiun Tawang
             &amp; Poncol.
