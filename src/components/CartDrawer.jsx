@@ -8,6 +8,7 @@ import {
   Package,
   MessageCircle,
   MapPin,
+  UtensilsCrossed,
 } from 'lucide-react';
 import {
   DELIVERY_FEE,
@@ -17,6 +18,27 @@ import {
 } from '../data/products';
 import { formatRupiah } from '../utils/format';
 import { trackCheckoutWhatsApp } from '../utils/analytics';
+
+function CartThumbnail({ src, alt }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F1E9DC] to-[#E5D7C3] text-[#8C6D4F]">
+        <UtensilsCrossed className="h-6 w-6 opacity-70" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className="h-16 w-16 shrink-0 rounded-xl bg-[#F1E9DC] object-cover"
+    />
+  );
+}
 
 export default function CartDrawer({
   isOpen,
@@ -166,11 +188,7 @@ export default function CartDrawer({
                     key={item.id}
                     className="flex gap-3.5 rounded-2xl border border-[#E6DDD0] bg-white p-3.5 shadow-2xs"
                   >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-16 w-16 shrink-0 rounded-xl bg-[#F1E9DC] object-cover"
-                    />
+                    <CartThumbnail src={item.image} alt={item.name} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[11px] font-semibold text-[#C85A32]">
                         {item.umkm}

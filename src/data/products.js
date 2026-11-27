@@ -25,7 +25,7 @@ export const PRODUCTS = [
     shelfLife: 'Tahan 1–2 hari (suhu ruang)',
     description:
       'Rebung manis pilihan, udang segar, dan telur orak-arik dengan saus bawang kental serta acar timun cabai rawit.',
-    image: 'https://images.unsplash.com/photo-1625938145744-e380515399bf?auto=format&fit=crop&w=800&q=80',
+    image: '/images/lumpia.jpg',
     badge: 'Terlaris',
   },
   {
@@ -37,7 +37,7 @@ export const PRODUCTS = [
     shelfLife: 'Tahan 4 hari',
     description:
       'Perpaduan kelapa muda parut dan tepung ketan panggang dengan varian original, nangka, cokelat, dan durian.',
-    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+    image: '/images/wingko.jpg',
     badge: 'Favorit Kereta',
   },
   {
@@ -49,7 +49,7 @@ export const PRODUCTS = [
     shelfLife: 'Vakum tahan 3 hari',
     description:
       'Tahu kulit lembut dengan isian daging sapi padat dan gurih. Dikemas rapi lengkap dengan cabai rawit hijau.',
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+    image: '/images/tahubakso.jpg',
     badge: 'Produksi H-1',
   },
   {
@@ -61,7 +61,7 @@ export const PRODUCTS = [
     shelfLife: 'Vakum tahan 7 hari',
     description:
       'Bandeng segar dimasak presto bumbu kunyit rempah hingga duri lunak sempurna. Dilengkapi sambal terasi khas.',
-    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    image: '/images/bandeng.jpg',
     badge: 'Kemasan Vakum',
   },
   {
@@ -73,7 +73,7 @@ export const PRODUCTS = [
     shelfLife: 'Tahan 5 hari',
     description:
       'Kue mochi kenyal dengan balutan wijen sangrai harum dan isian kacang tanah tumbuk manis yang legit.',
-    image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
+    image: '/images/mochi.jpg',
     badge: 'Khas Pecinan',
   },
   {
@@ -85,7 +85,7 @@ export const PRODUCTS = [
     shelfLife: 'Tahan 7 hari',
     description:
       'Roti rempah kayu manis klasik warisan Semarang bertekstur padat lembut dengan gula aren dan taburan wijen.',
-    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+    image: '/images/rotiganjelrel.jpg',
     badge: 'Heritage',
   },
 ];
