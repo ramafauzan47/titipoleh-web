@@ -17,6 +17,21 @@ const HERO_SLIDES = [
     alt: 'Kawasan Heritage Kota Lama Semarang',
     positionClass: 'object-[50%_35%] lg:object-center',
   },
+  {
+    src: '/images/sam-poo-kong.jpg',
+    alt: 'Klenteng Sam Poo Kong Semarang',
+    positionClass: 'object-[50%_35%] lg:object-center',
+  },
+  {
+    src: '/images/stasiun-tawang.jpg',
+    alt: 'Stasiun Semarang Tawang',
+    positionClass: 'object-[50%_40%] lg:object-center',
+  },
+  {
+    src: '/images/gereja-blenduk.jpg',
+    alt: 'Gereja Blenduk Kota Lama Semarang',
+    positionClass: 'object-[50%_30%] lg:object-center',
+  },
 ];
 
 export default function Hero() {
