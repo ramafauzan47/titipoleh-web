@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
 import Catalog from './components/Catalog';
+import TravelGuide from './components/TravelGuide';
 import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
 import AudioPlayer from './components/AudioPlayer';
@@ -161,6 +162,7 @@ export default function App() {
         <Hero />
         <Features />
         <Catalog onAddToCart={handleAddToCart} />
+        <TravelGuide />
       </main>
 
       <Footer />
