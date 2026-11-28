@@ -107,59 +107,66 @@ export default function TravelGuide() {
           </p>
         </div>
 
-        {/* 3 Guide Cards (1 col mobile, 3 cols laptop) */}
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {TRAVEL_GUIDES.map((guide) => (
-            <article
-              key={guide.id}
-              onClick={() => setActiveGuide(guide)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveGuide(guide);
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C85A32]/50 hover:shadow-md"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1E9DC]">
-                <img
-                  src={guide.image}
-                  alt={guide.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute top-3 left-3">
-                  <span className="rounded-full bg-[#1B4332]/90 px-2.5 py-1 text-[11px] font-semibold text-[#FAF6F0] backdrop-blur-sm">
-                    {guide.tag}
-                  </span>
+        {/* 3 Guide Cards (2 top + 1 centered bottom on mobile, 3 cols on laptop) */}
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+          {TRAVEL_GUIDES.map((guide, index) => {
+            const isThird = index === 2;
+            return (
+              <article
+                key={guide.id}
+                onClick={() => setActiveGuide(guide)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveGuide(guide);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C85A32]/50 hover:shadow-md ${
+                  isThird
+                    ? 'col-span-2 mx-auto w-[calc(50%-0.375rem)] md:col-span-1 md:w-full'
+                    : ''
+                }`}
+              >
+                <div className="relative h-28 w-full overflow-hidden bg-[#F1E9DC] sm:h-48">
+                  <img
+                    src={guide.image}
+                    alt={guide.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
+                    <span className="rounded-full bg-[#1B4332]/90 px-2 py-0.5 text-[10px] font-semibold text-[#FAF6F0] backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[11px]">
+                      {guide.tag}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#C85A32]">
-                  <Clock className="h-3.5 w-3.5 shrink-0" />
-                  <span>{guide.duration}</span>
+                <div className="flex flex-1 flex-col p-3 sm:p-5">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-[#C85A32] sm:gap-1.5 sm:text-xs">
+                    <Clock className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                    <span className="line-clamp-1">{guide.duration}</span>
+                  </div>
+
+                  <h3 className="font-display mt-1.5 text-xs leading-snug font-bold text-[#1B4332] transition-colors group-hover:text-[#C85A32] sm:mt-2 sm:text-base">
+                    {guide.title}
+                  </h3>
+
+                  <p className="mt-2 line-clamp-2 hidden text-xs leading-relaxed text-[#5C665E] sm:block sm:text-sm">
+                    {guide.summary}
+                  </p>
+
+                  <div className="mt-auto pt-2.5 sm:pt-4">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1B4332] transition-colors group-hover:text-[#C85A32] sm:gap-1.5 sm:text-xs">
+                      Lihat To-Do List
+                      <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
+                    </span>
+                  </div>
                 </div>
-
-                <h3 className="font-display mt-2 text-lg leading-snug font-bold text-[#1B4332] transition-colors group-hover:text-[#C85A32]">
-                  {guide.title}
-                </h3>
-
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5C665E] sm:text-sm">
-                  {guide.summary}
-                </p>
-
-                <div className="mt-auto pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B4332] transition-colors group-hover:text-[#C85A32]">
-                    Lihat To-Do List
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 
