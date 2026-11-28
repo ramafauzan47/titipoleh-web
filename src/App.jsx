@@ -52,7 +52,9 @@ export default function App() {
 
   const handleAddToCart = (product, quantity = 1, variant = null) => {
     const itemId = variant ? `${product.id}__${variant}` : product.id;
-    const itemName = variant ? `${product.name} — ${variant}` : product.name;
+    const displayLabel = variant
+      ? `${product.name} (${variant})`
+      : product.name;
 
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === itemId);
@@ -63,11 +65,14 @@ export default function App() {
             : item
         );
       }
-      return [...prev, { ...product, id: itemId, name: itemName, quantity }];
+      return [
+        ...prev,
+        { ...product, id: itemId, name: product.name, variant, quantity },
+      ];
     });
 
     // Show toast notification for 2.5s
-    setToastMessage(`✓ ${itemName} masuk ke keranjang`);
+    setToastMessage(`✓ ${displayLabel} masuk ke keranjang`);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage('');

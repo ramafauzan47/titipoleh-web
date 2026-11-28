@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Plus, Check, Store, Clock, UtensilsCrossed } from 'lucide-react';
+import {
+  Plus,
+  Check,
+  Store,
+  Clock,
+  UtensilsCrossed,
+  Snowflake,
+} from 'lucide-react';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { formatRupiah } from '../utils/format';
 import ProductQuickViewModal from './ProductQuickViewModal';
@@ -40,7 +47,9 @@ export default function Catalog({ onAddToCart }) {
       : PRODUCTS.filter((product) => product.category === selectedCategory);
 
   const handleAdd = (product, quantity = 1, variant = null) => {
-    onAddToCart(product, quantity, variant);
+    const resolvedVariant =
+      variant ?? (product.supportsFrozen ? product.variants?.[0] ?? null : null);
+    onAddToCart(product, quantity, resolvedVariant);
     setRecentlyAddedId(product.id);
     window.setTimeout(() => {
       setRecentlyAddedId((prev) => (prev === product.id ? null : prev));
@@ -149,6 +158,15 @@ export default function Catalog({ onAddToCart }) {
                     <Clock className="h-3 w-3 shrink-0 text-[#1B4332] sm:h-3.5 sm:w-3.5" />
                     <span className="line-clamp-1">{product.shelfLife}</span>
                   </div>
+
+                  {product.supportsFrozen && (
+                    <div className="mt-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-800 sm:text-[11px]">
+                        <Snowflake className="h-3 w-3 shrink-0" />
+                        Tersedia Frozen
+                      </span>
+                    </div>
+                  )}
 
                   {/* Price & CTA */}
                   <div className="mt-auto flex flex-col items-stretch gap-2.5 border-t border-[#F1E9DC] pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">

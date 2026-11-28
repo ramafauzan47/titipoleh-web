@@ -8,6 +8,7 @@ import {
   Clock,
   Tag,
   UtensilsCrossed,
+  Snowflake,
 } from 'lucide-react';
 import { formatRupiah } from '../utils/format';
 
@@ -104,22 +105,26 @@ function QuickViewContent({ product, onClose, onAddToCart }) {
         {product.variants?.length > 0 && (
           <div className="mt-4">
             <p className="mb-2 text-xs font-bold text-[#1B4332]">
-              Pilih Varian / Jenis:
+              {product.supportsFrozen
+                ? 'Opsi Penyajian / Kemasan:'
+                : 'Pilih Varian / Jenis:'}
             </p>
             <div className="flex flex-wrap gap-2">
               {product.variants.map((variant) => {
                 const isSelected = selectedVariant === variant;
+                const isFrozenChoice = variant.toLowerCase().includes('frozen');
                 return (
                   <button
                     key={variant}
                     type="button"
                     onClick={() => setSelectedVariant(variant)}
-                    className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                       isSelected
                         ? 'bg-[#1B4332] text-white shadow-xs'
                         : 'border border-[#DDD1BE] bg-white text-[#3A443C] hover:border-[#C85A32]/60 hover:text-[#C85A32]'
                     }`}
                   >
+                    {isFrozenChoice && <Snowflake className="h-3.5 w-3.5" />}
                     {variant}
                   </button>
                 );

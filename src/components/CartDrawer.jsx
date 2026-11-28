@@ -90,7 +90,7 @@ export default function CartDrawer({
         createdAt: new Date().toISOString(),
         items: cartItems.map((item) => ({
           id: item.id,
-          name: item.name,
+          name: item.variant ? `${item.name} (${item.variant})` : item.name,
           umkm: item.umkm,
           price: item.price,
           quantity: item.quantity,
@@ -108,7 +108,9 @@ export default function CartDrawer({
     const itemLines = cartItems
       .map(
         (item, idx) =>
-          `${idx + 1}. ${item.name} (${item.umkm}) x${item.quantity} = ${formatRupiah(
+          `${idx + 1}. ${item.name}${
+            item.variant ? ` [Varian: ${item.variant}]` : ''
+          } (${item.umkm}) x${item.quantity} = ${formatRupiah(
             item.price * item.quantity
           )}`
       )
@@ -222,6 +224,11 @@ export default function CartDrawer({
                       <h4 className="line-clamp-1 text-sm font-bold text-[#1B4332]">
                         {item.name}
                       </h4>
+                      {item.variant && (
+                        <span className="mt-1 inline-block rounded-md bg-[#F1E9DC] px-2 py-0.5 text-[11px] font-semibold text-[#1B4332]">
+                          Varian: {item.variant}
+                        </span>
+                      )}
                       <p className="mt-0.5 text-sm font-semibold text-[#3A443C]">
                         {formatRupiah(item.price)}
                       </p>
