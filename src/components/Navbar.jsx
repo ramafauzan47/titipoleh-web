@@ -184,10 +184,11 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#DDD1BE] bg-white px-3 py-2 text-xs font-semibold text-[#1B4332] shadow-2xs transition-colors hover:border-[#C85A32]/50 hover:bg-[#F1E9DC] sm:px-3.5 sm:py-2.5 sm:text-sm"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#DDD1BE] bg-white px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-[#1B4332] shadow-2xs transition-colors hover:border-[#C85A32]/50 hover:bg-[#F1E9DC] sm:px-3.5 sm:py-2.5 sm:text-sm"
             >
-              <User className="h-4 w-4 text-[#C85A32]" />
-              <span>Masuk / Daftar</span>
+              <User className="h-3.5 w-3.5 shrink-0 text-[#C85A32] sm:h-4 sm:w-4" />
+              <span className="sm:hidden">Masuk</span>
+              <span className="hidden sm:inline">Masuk / Daftar</span>
             </button>
           )}
 
@@ -195,7 +196,7 @@ export default function Navbar({
             type="button"
             onClick={onOpenCart}
             aria-label="Buka keranjang belanja"
-            className="relative inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1B4332] px-3.5 py-2 text-sm font-semibold text-[#FAF6F0] shadow-sm transition-all hover:bg-[#2D5A43] active:scale-[0.98] sm:px-4 sm:py-2.5"
+            className="relative inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-[#FAF6F0] shadow-sm transition-all hover:bg-[#2D5A43] active:scale-[0.98] sm:px-4 sm:py-2.5"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Keranjang</span>
