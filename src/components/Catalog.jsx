@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus, Check, Store, Clock, UtensilsCrossed } from 'lucide-react';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { formatRupiah } from '../utils/format';
+import ProductQuickViewModal from './ProductQuickViewModal';
 
 function ProductImage({ src, alt }) {
   const [failed, setFailed] = useState(false);
@@ -31,14 +32,15 @@ function ProductImage({ src, alt }) {
 export default function Catalog({ onAddToCart }) {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [recentlyAddedId, setRecentlyAddedId] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const filteredProducts =
     selectedCategory === 'Semua'
       ? PRODUCTS
       : PRODUCTS.filter((product) => product.category === selectedCategory);
 
-  const handleAdd = (product) => {
-    onAddToCart(product);
+  const handleAdd = (product, quantity = 1, variant = null) => {
+    onAddToCart(product, quantity, variant);
     setRecentlyAddedId(product.id);
     window.setTimeout(() => {
       setRecentlyAddedId((prev) => (prev === product.id ? null : prev));
@@ -96,7 +98,19 @@ export default function Catalog({ onAddToCart }) {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
                 {/* Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1E9DC]">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedProduct(product)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProduct(product);
+                    }
+                  }}
+                  aria-label={`Lihat detail ${product.name}`}
+                  className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#F1E9DC]"
+                >
                   <ProductImage src={product.image} alt={product.name} />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
                     <span className="rounded-full bg-[#1B4332]/90 px-2.5 py-1 text-[11px] font-semibold text-[#FAF6F0] backdrop-blur-sm">
@@ -118,7 +132,13 @@ export default function Catalog({ onAddToCart }) {
                   </div>
 
                   <h3 className="font-display mt-1.5 text-lg leading-snug font-bold text-[#1B4332]">
-                    {product.name}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(product)}
+                      className="cursor-pointer text-left transition-colors hover:text-[#C85A32]"
+                    >
+                      {product.name}
+                    </button>
                   </h3>
 
                   <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5C665E] sm:text-sm">
@@ -169,6 +189,12 @@ export default function Catalog({ onAddToCart }) {
           })}
         </div>
       </div>
+
+      <ProductQuickViewModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onAddToCart={handleAdd}
+      />
     </section>
   );
 }

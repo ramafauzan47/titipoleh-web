@@ -10,6 +10,7 @@ import {
 
 export default function Navbar({
   cartCount,
+  cartBounce,
   onOpenCart,
   currentUser,
   onOpenAuth,
@@ -199,7 +200,11 @@ export default function Navbar({
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Keranjang</span>
             {cartCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C85A32] px-1.5 text-xs font-bold text-white">
+              <span
+                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C85A32] px-1.5 text-xs font-bold text-white transition-transform duration-300 ${
+                  cartBounce ? 'scale-125 animate-bounce' : 'scale-100'
+                }`}
+              >
                 {cartCount}
               </span>
             )}

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -20,6 +20,17 @@ import {
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [cartBounce, setCartBounce] = useState(false);
+  const toastTimerRef = useRef(null);
+  const bounceTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (bounceTimerRef.current) window.clearTimeout(bounceTimerRef.current);
+    };
+  }, []);
 
   const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -38,18 +49,35 @@ export default function App() {
     [cartItems]
   );
 
-  const handleAddToCart = (product) => {
+  const handleAddToCart = (product, quantity = 1, variant = null) => {
+    const itemId = variant ? `${product.id}__${variant}` : product.id;
+    const itemName = variant ? `${product.name} — ${variant}` : product.name;
+
     setCartItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find((item) => item.id === itemId);
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
+          item.id === itemId
+            ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
-      return [...prev, { ...product, quantity: 1 }];
+      return [...prev, { ...product, id: itemId, name: itemName, quantity }];
     });
+
+    // Show toast notification for 2.5s
+    setToastMessage(`✓ ${itemName} masuk ke keranjang`);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage('');
+    }, 2500);
+
+    // Trigger bounce/scale animation on Navbar cart badge
+    setCartBounce(true);
+    if (bounceTimerRef.current) window.clearTimeout(bounceTimerRef.current);
+    bounceTimerRef.current = window.setTimeout(() => {
+      setCartBounce(false);
+    }, 600);
 
     // GA4 event: add_to_cart
     trackAddToCart(product);
@@ -108,12 +136,26 @@ export default function App() {
 
       <Navbar
         cartCount={cartCount}
+        cartBounce={cartBounce}
         onOpenCart={handleOpenCart}
         currentUser={currentUser}
         onOpenAuth={() => setIsAuthOpen(true)}
         onOpenOrders={() => setIsOrdersOpen(true)}
         onLogout={handleLogout}
       />
+
+      {/* Floating Toast Notification */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed top-16 left-1/2 z-50 flex w-full max-w-md -translate-x-1/2 justify-center px-4 sm:top-20"
+        >
+          <div className="rounded-full border border-[#2D5A43] bg-[#1B4332] px-4 py-2.5 text-center text-xs font-semibold text-[#FAF6F0] shadow-xl shadow-[#1B4332]/25 sm:text-sm">
+            {toastMessage}
+          </div>
+        </div>
+      )}
 
       <main className="flex-1">
         <Hero />
