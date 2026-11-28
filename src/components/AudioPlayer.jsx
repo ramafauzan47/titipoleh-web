@@ -106,7 +106,7 @@ export default function AudioPlayer({ hasMobileCartBar }) {
       />
 
       <div
-        className={`fixed left-4 right-4 z-30 flex justify-start transition-all duration-200 sm:right-auto sm:bottom-6 sm:left-6 ${
+        className={`fixed left-4 z-30 transition-all duration-200 sm:bottom-6 sm:left-6 ${
           hasMobileCartBar ? 'bottom-20' : 'bottom-4'
         }`}
       >
@@ -120,7 +120,7 @@ export default function AudioPlayer({ hasMobileCartBar }) {
               ? 'Bisukan musik Nuansa Stasiun Tawang'
               : 'Putar musik Nuansa Stasiun Tawang'
           }
-          className={`group relative flex max-w-full cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-2 text-left text-xs font-semibold shadow-xl backdrop-blur-md transition-all active:scale-[0.98] ${
+          className={`group relative flex max-w-[50vw] cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-left text-[11px] font-semibold shadow-xl backdrop-blur-md transition-all active:scale-[0.98] sm:max-w-none sm:gap-2.5 sm:px-3.5 sm:py-2 sm:text-xs ${
             active
               ? 'border-[#1B4332]/30 bg-[#1B4332] text-[#FAF6F0] shadow-[#1B4332]/25 hover:bg-[#2D5A43]'
               : !isPlaying
@@ -129,7 +129,7 @@ export default function AudioPlayer({ hasMobileCartBar }) {
           }`}
         >
           <span
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
+            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors sm:h-7 sm:w-7 ${
               active
                 ? 'bg-[#C85A32] text-white'
                 : !isPlaying
@@ -146,7 +146,10 @@ export default function AudioPlayer({ hasMobileCartBar }) {
             )}
           </span>
 
-          <span className="leading-snug">
+          <span className="truncate leading-snug sm:hidden">
+            {!isPlaying ? 'Putar Musik Stasiun' : 'Stasiun Tawang'}
+          </span>
+          <span className="hidden leading-snug sm:inline">
             {!isPlaying
               ? 'Klik di mana saja untuk Suasana Stasiun Tawang 🎵'
               : 'Nuansa Stasiun Tawang'}

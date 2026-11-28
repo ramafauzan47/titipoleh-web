@@ -162,7 +162,7 @@ export default function Hero() {
             </div>
 
             <div className="mt-4 rounded-xl border border-dashed border-[#C85A32]/40 bg-[#C85A32]/5 px-4 py-3 text-xs text-[#6B321C]">
-              <strong>Tips Kabin Kereta:</strong> Tambahkan opsi <em>Kardus Kabin Travel</em> (+Rp 10.000) agar oleh-oleh dari berbagai toko rapi dalam satu boks kokoh.
+              <strong>Tips Kabin Kereta:</strong> Tambahkan opsi <em>Kardus Kabin Travel</em>{' '}(+Rp 10.000) agar oleh-oleh dari berbagai toko rapi dalam satu boks kokoh.
             </div>
           </div>
         </div>
