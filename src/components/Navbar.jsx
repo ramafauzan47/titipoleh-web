@@ -1,6 +1,37 @@
-import { ShoppingBag, MapPin } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import {
+  ShoppingBag,
+  MapPin,
+  User,
+  ChevronDown,
+  History,
+  LogOut,
+} from 'lucide-react';
 
-export default function Navbar({ cartCount, onOpenCart }) {
+export default function Navbar({
+  cartCount,
+  onOpenCart,
+  currentUser,
+  onOpenAuth,
+  onOpenOrders,
+  onLogout,
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [menuOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6DDD0] bg-[#FAF6F0]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
@@ -82,21 +113,98 @@ export default function Navbar({ cartCount, onOpenCart }) {
           </span>
         </nav>
 
-        {/* Cart Button */}
-        <button
-          type="button"
-          onClick={onOpenCart}
-          aria-label="Buka keranjang belanja"
-          className="relative inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-[#FAF6F0] shadow-sm transition-all hover:bg-[#2D5A43] active:scale-[0.98]"
-        >
-          <ShoppingBag className="h-4 w-4" />
-          <span className="hidden sm:inline">Keranjang</span>
-          {cartCount > 0 && (
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C85A32] px-1.5 text-xs font-bold text-white">
-              {cartCount}
-            </span>
+        {/* Right Actions: Auth & Cart */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {currentUser ? (
+            <div className="relative" ref={menuRef}>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#DDD1BE] bg-white px-3 py-2 text-xs font-semibold text-[#1B4332] shadow-2xs transition-colors hover:bg-[#F1E9DC] sm:px-3.5 sm:py-2.5 sm:text-sm"
+              >
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C85A32]/15 text-[#C85A32]">
+                  <User className="h-3.5 w-3.5" />
+                </span>
+                <span className="max-w-[85px] truncate sm:max-w-[140px]">
+                  {currentUser.name}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-[#5C665E] transition-transform ${
+                    menuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {menuOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white py-1.5 shadow-xl"
+                >
+                  <div className="border-b border-[#F1E9DC] px-4 py-2.5">
+                    <p className="truncate text-xs font-bold text-[#1B4332]">
+                      {currentUser.name}
+                    </p>
+                    <p className="truncate text-[11px] text-[#5C665E]">
+                      {currentUser.contact}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenOrders();
+                    }}
+                    className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-[#1B4332] transition-colors hover:bg-[#FAF6F0]"
+                  >
+                    <History className="h-4 w-4 text-[#C85A32]" />
+                    Riwayat Pesanan
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onLogout();
+                    }}
+                    className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-left text-xs font-semibold text-red-700 transition-colors hover:bg-red-50"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Keluar
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#DDD1BE] bg-white px-3 py-2 text-xs font-semibold text-[#1B4332] shadow-2xs transition-colors hover:border-[#C85A32]/50 hover:bg-[#F1E9DC] sm:px-3.5 sm:py-2.5 sm:text-sm"
+            >
+              <User className="h-4 w-4 text-[#C85A32]" />
+              <span>Masuk / Daftar</span>
+            </button>
           )}
-        </button>
+
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-label="Buka keranjang belanja"
+            className="relative inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1B4332] px-3.5 py-2 text-sm font-semibold text-[#FAF6F0] shadow-sm transition-all hover:bg-[#2D5A43] active:scale-[0.98] sm:px-4 sm:py-2.5"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            <span className="hidden sm:inline">Keranjang</span>
+            {cartCount > 0 && (
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C85A32] px-1.5 text-xs font-bold text-white">
+                {cartCount}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -5,12 +5,28 @@ import Features from './components/Features';
 import Catalog from './components/Catalog';
 import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
+import AudioPlayer from './components/AudioPlayer';
+import AuthModal from './components/AuthModal';
+import OrderHistoryModal from './components/OrderHistoryModal';
 import { formatRupiah } from './utils/format';
 import { trackAddToCart, trackViewCart } from './utils/analytics';
+import {
+  getCurrentUser,
+  logoutUser,
+  getOrdersForUser,
+  saveOrder,
+} from './utils/storage';
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
+  const [orders, setOrders] = useState(() =>
+    getOrdersForUser(getCurrentUser()?.id)
+  );
 
   const cartCount = useMemo(
     () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
@@ -61,9 +77,43 @@ export default function App() {
     setCartItems((prev) => prev.filter((item) => item.id !== productId));
   };
 
+  const handleAuthSuccess = (user) => {
+    setCurrentUser(user);
+    setOrders(getOrdersForUser(user.id));
+  };
+
+  const handleLogout = () => {
+    logoutUser();
+    setCurrentUser(null);
+    setOrders([]);
+    setIsOrdersOpen(false);
+  };
+
+  const handleSaveOrder = (order) => {
+    saveOrder(order);
+    if (currentUser) {
+      setOrders(getOrdersForUser(currentUser.id));
+    }
+  };
+
+  const hasMobileCartBar = cartCount > 0 && !isCartOpen;
+
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF6F0]">
-      <Navbar cartCount={cartCount} onOpenCart={handleOpenCart} />
+      {/* Academic Prototype Announcement Banner */}
+      <div className="border-b border-[#2D5A43] bg-[#1B4332] px-4 py-1.5 text-center text-[11px] font-medium text-[#FAF6F0] sm:text-xs">
+        Prototipe Simulasi E-Commerce — Tugas Akademik (Belum melayani transaksi
+        komersial).
+      </div>
+
+      <Navbar
+        cartCount={cartCount}
+        onOpenCart={handleOpenCart}
+        currentUser={currentUser}
+        onOpenAuth={() => setIsAuthOpen(true)}
+        onOpenOrders={() => setIsOrdersOpen(true)}
+        onLogout={handleLogout}
+      />
 
       <main className="flex-1">
         <Hero />
@@ -73,8 +123,11 @@ export default function App() {
 
       <Footer />
 
+      {/* Floating Background Music Player */}
+      <AudioPlayer hasMobileCartBar={hasMobileCartBar} />
+
       {/* Floating Cart Button (especially handy on mobile) */}
-      {cartCount > 0 && !isCartOpen && (
+      {hasMobileCartBar && (
         <div className="fixed right-4 bottom-4 left-4 z-30 flex justify-center sm:right-6 sm:bottom-6 sm:left-auto">
           <button
             type="button"
@@ -100,6 +153,20 @@ export default function App() {
         cartItems={cartItems}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
+        currentUser={currentUser}
+        onSaveOrder={handleSaveOrder}
+      />
+
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        onAuthSuccess={handleAuthSuccess}
+      />
+
+      <OrderHistoryModal
+        isOpen={isOrdersOpen}
+        onClose={() => setIsOrdersOpen(false)}
+        orders={orders}
       />
     </div>
   );

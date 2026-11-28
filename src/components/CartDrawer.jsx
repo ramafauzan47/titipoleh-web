@@ -46,14 +46,18 @@ export default function CartDrawer({
   cartItems,
   onUpdateQty,
   onRemoveItem,
+  currentUser,
+  onSaveOrder,
 }) {
   const [useCabinBox, setUseCabinBox] = useState(true);
-  const [customerName, setCustomerName] = useState('');
+  const [customerName, setCustomerName] = useState(null);
   const [deliveryPoint, setDeliveryPoint] = useState(DELIVERY_POINTS[0]);
   const [locationDetail, setLocationDetail] = useState('');
   const [formError, setFormError] = useState('');
 
   if (!isOpen) return null;
+
+  const effectiveCustomerName = customerName ?? currentUser?.name ?? '';
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cartItems.reduce(
@@ -69,7 +73,7 @@ export default function CartDrawer({
 
     if (cartItems.length === 0) return;
 
-    if (!customerName.trim() || !locationDetail.trim()) {
+    if (!effectiveCustomerName.trim() || !locationDetail.trim()) {
       setFormError('Mohon lengkapi Nama Pemesan dan Detail Lokasi & Jam pengantaran.');
       return;
     }
@@ -78,6 +82,28 @@ export default function CartDrawer({
 
     // Fire GA4 custom event checkout_whatsapp
     trackCheckoutWhatsApp(totalPayment, totalItems, deliveryPoint);
+
+    if (currentUser && onSaveOrder) {
+      onSaveOrder({
+        id: `ord_${Date.now()}`,
+        userId: currentUser.id,
+        createdAt: new Date().toISOString(),
+        items: cartItems.map((item) => ({
+          id: item.id,
+          name: item.name,
+          umkm: item.umkm,
+          price: item.price,
+          quantity: item.quantity,
+        })),
+        subtotal,
+        shippingCost,
+        cabinBoxCost,
+        totalPayment,
+        customerName: effectiveCustomerName.trim(),
+        deliveryPoint,
+        locationDetail: locationDetail.trim(),
+      });
+    }
 
     const itemLines = cartItems
       .map(
@@ -103,7 +129,7 @@ export default function CartDrawer({
       `*Total Bayar: ${formatRupiah(totalPayment)}*`,
       '',
       '*Data Pengantaran:*',
-      `- Nama Pemesan: ${customerName.trim()}`,
+      `- Nama Pemesan: ${effectiveCustomerName.trim()}`,
       `- Titik Pengantaran: ${deliveryPoint}`,
       `- Detail Lokasi & Jam: ${locationDetail.trim()}`,
       '',
@@ -285,7 +311,7 @@ export default function CartDrawer({
                     id="customer-name"
                     type="text"
                     required
-                    value={customerName}
+                    value={effectiveCustomerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Contoh: Budi Santoso"
                     className="w-full rounded-xl border border-[#DDD1BE] bg-[#FAF6F0]/60 px-3.5 py-2.5 text-sm text-[#1F2421] placeholder:text-[#9A9083] focus:border-[#1B4332] focus:bg-white focus:outline-none"

@@ -5,14 +5,17 @@ const HERO_SLIDES = [
   {
     src: '/images/simpang-lima.jpg',
     alt: 'Kawasan Simpang Lima Semarang',
+    positionClass: 'object-[50%_40%] lg:object-center',
   },
   {
     src: '/images/lawang-sewu.jpg',
     alt: 'Gedung Bersejarah Lawang Sewu Semarang',
+    positionClass: 'object-[50%_30%] lg:object-center',
   },
   {
     src: '/images/kota-lama.jpg',
     alt: 'Kawasan Heritage Kota Lama Semarang',
+    positionClass: 'object-[50%_35%] lg:object-center',
   },
 ];
 
@@ -38,24 +41,27 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-[#E6DDD0] bg-[#FAF6F0]">
       {/* Background Slideshow */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[300px] sm:h-[390px] lg:inset-0 lg:h-full"
+      >
         {HERO_SLIDES.map((slide, index) => (
           <img
             key={slide.src}
             src={slide.src}
             alt={slide.alt}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-              index === activeSlide ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+              slide.positionClass
+            } ${index === activeSlide ? 'opacity-100' : 'opacity-0'}`}
           />
         ))}
 
         {/* Warm Cream Transparent Gradient Overlays (~60-70% opacity) */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F0]/70 via-[#FAF6F0]/60 to-[#FAF6F0]/35" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/35 via-transparent to-[#FAF6F0]/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F0]/30 via-[#FAF6F0]/45 to-[#FAF6F0] lg:from-[#FAF6F0]/35 lg:via-transparent lg:to-[#FAF6F0]/60" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         {/* Left Copy */}
         <div className="lg:col-span-7">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#C85A32]/30 bg-[#FAF6F0]/90 px-3.5 py-1.5 text-xs font-semibold text-[#A94522] shadow-2xs backdrop-blur-xs">
