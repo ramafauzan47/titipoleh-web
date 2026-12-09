@@ -39,3 +39,28 @@ export function trackCheckoutWhatsApp(totalValue, itemCount, deliveryPoint) {
     });
   }
 }
+
+export function trackPurchase(totalValue, shippingCost, cartItems) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    try {
+      window.gtag('event', 'purchase', {
+        transaction_id: `ORD-${Date.now()}`,
+        currency: 'IDR',
+        value: totalValue,
+        shipping: shippingCost,
+        items: cartItems.map((item) => ({
+          item_id: item.id,
+          item_name: item.variant
+            ? `${item.name} (${item.variant})`
+            : item.name,
+          item_brand: item.umkm,
+          item_category: item.category,
+          price: item.price,
+          quantity: item.quantity,
+        })),
+      });
+    } catch {
+      // Never block WhatsApp redirect if gtag fails
+    }
+  }
+}

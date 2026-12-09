@@ -17,7 +17,7 @@ import {
   WHATSAPP_NUMBER,
 } from '../data/products';
 import { formatRupiah } from '../utils/format';
-import { trackCheckoutWhatsApp } from '../utils/analytics';
+import { trackCheckoutWhatsApp, trackPurchase } from '../utils/analytics';
 
 function CartThumbnail({ src, alt }) {
   const [failed, setFailed] = useState(false);
@@ -80,8 +80,9 @@ export default function CartDrawer({
 
     setFormError('');
 
-    // Fire GA4 custom event checkout_whatsapp
+    // Fire GA4 custom event checkout_whatsapp & purchase
     trackCheckoutWhatsApp(totalPayment, totalItems, deliveryPoint);
+    trackPurchase(totalPayment, shippingCost, cartItems);
 
     if (currentUser && onSaveOrder) {
       onSaveOrder({
