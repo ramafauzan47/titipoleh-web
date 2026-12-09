@@ -1,8 +1,43 @@
-import { MapPin, MessageCircle, Clock } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { MapPin, MessageCircle, Clock, X, ShieldCheck, RefreshCw } from 'lucide-react';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+const POLICIES = {
+  privacy: {
+    title: 'Kebijakan Privasi',
+    icon: ShieldCheck,
+    paragraphs: [
+      'TitipOleh Semarang menghargai privasi Anda dan menjaga kerahasiaan seluruh data pemesan (nama, nomor WhatsApp, serta detail lokasi pengantaran di hotel atau stasiun).',
+      'Data yang Anda masukkan hanya digunakan untuk keperluan koordinasi pengadaan produk dari UMKM mitra, pengemasan, serta konfirmasi serah terima pesanan melalui WhatsApp.',
+      'Kami tidak pernah menjual, menyewakan, atau membagikan data pribadi Anda kepada pihak ketiga di luar kebutuhan pengiriman pesanan Anda.',
+    ],
+  },
+  returns: {
+    title: 'Kebijakan Pengembalian',
+    icon: RefreshCw,
+    paragraphs: [
+      'Seluruh produk oleh-oleh diproduksi segar H-1 dan diperiksa kelayakannya sebelum diserahkan kepada kurir pengantaran.',
+      'Jika saat serah terima di lobi hotel maupun Stasiun Tawang/Poncol ditemukan produk rusak, kemasan bocor, atau basi, kami memberikan garansi ganti baru atau pengembalian dana sesuai nilai produk.',
+      'Mohon sertakan foto atau video singkat kondisi produk saat serah terima dan hubungi admin WhatsApp TitipOleh maksimal 2 jam setelah pesanan diterima.',
+    ],
+  },
+};
+
 export default function Footer() {
+  const [activePolicy, setActivePolicy] = useState(null);
+
+  useEffect(() => {
+    if (!activePolicy) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActivePolicy(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activePolicy]);
+
+  const policy = activePolicy ? POLICIES[activePolicy] : null;
+  const PolicyIcon = policy?.icon;
   return (
     <footer className="bg-[#1B4332] pb-24 text-[#FAF6F0] sm:pb-0">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -110,10 +145,67 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-[#B6C8BE]">
-          &copy; {CURRENT_YEAR} TitipOleh Semarang. Dukung UMKM Lokal Kota Atlas.
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center text-xs text-[#B6C8BE] sm:flex-row sm:text-left">
+          <p>
+            &copy; {CURRENT_YEAR} TitipOleh Semarang. Dukung UMKM Lokal Kota Atlas.
+          </p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setActivePolicy('privacy')}
+              className="cursor-pointer underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+            >
+              Kebijakan Privasi
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePolicy('returns')}
+              className="cursor-pointer underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+            >
+              Kebijakan Pengembalian
+            </button>
+          </div>
         </div>
       </div>
+
+      {policy && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={policy.title}
+        >
+          <div
+            className="fixed inset-0 bg-[#1B4332]/50 backdrop-blur-xs"
+            onClick={() => setActivePolicy(null)}
+          />
+          <div className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-[#E6DDD0] bg-[#FAF6F0] text-[#1F2421] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E6DDD0] bg-white px-5 py-4">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1B4332] text-white">
+                  <PolicyIcon className="h-4 w-4" />
+                </div>
+                <h3 className="font-display text-base font-bold text-[#1B4332]">
+                  {policy.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActivePolicy(null)}
+                aria-label={`Tutup ${policy.title}`}
+                className="cursor-pointer rounded-lg p-1.5 text-[#5C665E] transition-colors hover:bg-[#F1E9DC] hover:text-[#1B4332]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="space-y-3 p-5 text-xs leading-relaxed text-[#3A443C] sm:text-sm">
+              {policy.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }

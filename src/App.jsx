@@ -134,10 +134,10 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF6F0]">
-      {/* Academic Prototype Announcement Banner */}
+      {/* Top Announcement Banner */}
       <div className="border-b border-[#2D5A43] bg-[#1B4332] px-4 py-1.5 text-center text-[11px] font-medium text-[#FAF6F0] sm:text-xs">
-        Prototipe Simulasi E-Commerce — Tugas Akademik (Belum melayani transaksi
-        komersial).
+        Pre-Order H-1 Buka Setiap Hari • Gratis Kardus Kabin untuk Pembelian
+        Minimal Rp150.000
       </div>
 
       <Navbar

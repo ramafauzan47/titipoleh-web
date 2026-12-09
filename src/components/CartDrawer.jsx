@@ -404,10 +404,15 @@ export default function CartDrawer({
               </div>
             </div>
 
+            <p className="mt-3 rounded-lg bg-[#FAF6F0] px-3 py-2 text-center text-[11px] leading-relaxed text-[#5C665E]">
+              Metode Pembayaran: Transfer Bank / E-Wallet (Instruksi pembayaran
+              dikirim otomatis via WhatsApp)
+            </p>
+
             <button
               type="submit"
               form="checkout-whatsapp-form"
-              className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B4332] px-5 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#2D5A43] active:scale-[0.99]"
+              className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1B4332] px-5 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#2D5A43] active:scale-[0.99]"
             >
               <MessageCircle className="h-4 w-4" />
               Pesan Sekarang via WhatsApp
